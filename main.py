@@ -45,7 +45,7 @@ from tool import tools
 # ------------------------------
 # 初始化ChatOpenAI模型
 model = ChatOpenAI(
-    model="qwen-plus",
+    model="deepseek-v4.1-flash-1214",
     api_key=os.environ.get("DASHSCOPE_API_KEY", ""),
     base_url="https://ws-z3vkvmvsdvnrlrbr.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
 )
