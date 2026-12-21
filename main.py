@@ -45,8 +45,9 @@ from tool import tools
 # ------------------------------
 # 初始化ChatOpenAI模型
 model = ChatOpenAI(
-    model="qwen-plus",  # 使用通义千问模型
-    base_url="https://ws-z3vkvmvsdvnrlrbr.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",  # 阿里云大模型服务地址
+    model="qwen-plus",
+    api_key=os.environ.get("DASHSCOPE_API_KEY", ""),
+    base_url="https://ws-z3vkvmvsdvnrlrbr.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
 )
 
 # ------------------------------
