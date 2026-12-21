@@ -16,15 +16,29 @@ from Rag import Rag_func                          # 引入 RAG 知识库检索�
 from langchain_tavily import TavilySearch         # Tavily 联网搜索工具封装
 
 # ============================================================
-# 联网搜索工具初始化
-# TavilySearch 是 LangChain 封装的 Tavily 搜索 API 客户端
-# max_results=1: 每次搜索只返回最相关的 1 条结果
-# tavily_api_key: API 密钥（请妥善保管，避免泄露）
+# 联网搜索工具（延迟初始化）
+# TavilySearch 实例在首次使用时才创建，确保密钥已注入
 # ============================================================
-web_search = TavilySearch(
-    max_results=1,
-    tavily_api_key=os.environ.get("TAVILY_API_KEY", ""),
-)
+_web_search_instance = None
+
+def _get_web_search():
+    global _web_search_instance
+    if _web_search_instance is None:
+        api_key = os.environ.get("TAVILY_API_KEY", "")
+        _web_search_instance = TavilySearch(
+            max_results=1,
+            tavily_api_key=api_key,
+        )
+    return _web_search_instance
+
+@tool
+def web_search(query: str) -> str:
+    """联网搜索工具，用于搜索实时网络信息。"""
+    searcher = _get_web_search()
+    results = searcher.invoke({"query": query})
+    if isinstance(results, list):
+        return chr(10).join([r.get("content", str(r)) for r in results])
+    return str(results)
 
 
 # ============================================================
