@@ -1,3 +1,4 @@
+import os
 # ============================================================
 # 智能体工具集模块
 # 功能：定义 LangChain Agent 可调用的所有自定义工具
@@ -22,7 +23,7 @@ from langchain_tavily import TavilySearch         # Tavily 联网搜索工具封
 # ============================================================
 web_search = TavilySearch(
     max_results=1,
-    tavily_api_key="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",
+    tavily_api_key=os.environ.get("TAVILY_API_KEY", ""),
 )
 
 
@@ -128,8 +129,8 @@ def search_knowledge(query: str) -> str:
 EMAIL_CONFIG = {
     "smtp_server": "smtp.qq.com",
     "smtp_port": 465,
-    "sender_email": "974853127@qq.com",
-    "sender_password": "ykdcpllufhfnbbbe",
+    "sender_email": os.environ.get("EMAIL_SENDER", ""),
+    "sender_password": os.environ.get("EMAIL_PASSWORD", ""),
 }
 
 # 联系人数据库文件路径（与 main.py 中保持一致）
